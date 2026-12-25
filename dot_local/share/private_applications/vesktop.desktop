@@ -1,9 +1,0 @@
-[Desktop Entry]
-Name=Vesktop
-Comment=Discord client with Vencord
-Exec=/home/bradley/.local/bin/vesktop %U
-Icon=vesktop
-Type=Application
-Categories=Network;InstantMessaging;
-MimeType=x-scheme-handler/discord;
-StartupWMClass=vesktop

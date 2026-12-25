@@ -45,7 +45,7 @@ text/x-python=nvim-foot.desktop
 text/x-shellscript=nvim-foot.desktop
 application/pdf=firefox.desktop
 x-scheme-handler/spotify=spotify.desktop
-x-scheme-handler/discord=vesktop.desktop
+x-scheme-handler/discord=discord.desktop
 application/octet-stream=nvim-foot.desktop
 
 [Added Associations]
