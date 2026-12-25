@@ -52,3 +52,8 @@ swayidle -w \
   resume        'wlopm --on "*"' \
   timeout 10800 'doas poweroff' \
   before-sleep  'waylock -fork-on-lock' &
+{{- if eq .chezmoi.hostname "void-desktop" }}
+
+# dwl picks the monitor's preferred mode (60 Hz), so set 360 Hz
+wlr-randr --output HDMI-A-1 --mode 2560x1440@359.979004Hz
+{{- end }}
