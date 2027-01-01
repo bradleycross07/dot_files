@@ -19,7 +19,7 @@ INSTALL.md
 # lid close handling
 .local/bin/lid-handler.sh
 
-# steam wrapper makes the laptop's HDMI-A-1 the XWayland primary - single monitor on the desktop
+# steam wrapper
 .local/bin/steam
 .local/share/applications/steam.desktop
 .local/share/applications/Deadlock.desktop
@@ -29,14 +29,14 @@ INSTALL.md
 .config/gammastep
 .config/xsettingsd
 
-# laptop-only: vs code and vivado
+# laptop only
 .local/bin/update-vscode
 .local/bin/code
 .local/bin/vivado
+.local/bin/protonup-qt
+.local/share/applications/net.davidotek.pupgui2.desktop
 .local/share/applications/code.desktop
 .local/share/applications/vivado.desktop
-
-# laptop-only for now: emulators, grimoire and the STM32 tools - decide on the desktop
 .local/bin/duckstation
 .local/bin/update-duckstation
 .local/share/applications/org.duckstation.DuckStation.desktop
@@ -48,18 +48,17 @@ INSTALL.md
 .local/share/applications/cubeide-launcher.desktop
 .local/share/applications/com-st-microxplorer-maingui-STM32CubeMX.desktop
 
-# Secure Boot hooks (sbctl) - the desktop has Secure Boot off and boots with Limine
+# secure boot hooks
 .config/system-configs/99-sbctl
 .config/system-configs/99-sbctl-remove
 
-
-# aurelia's config holds the laptop's game library path; the desktop sets ~/Games/Aurelia on first run
+# aurelia's config holds the laptop's game library path
 .config/Aurelia/config.json
 
-# the firefox profile folder name is random per install, copy userContent.css, userChrome.css and user.js by hand, probably configure user.js manually
+# the firefox profile folder name is random per install
 .config/mozilla
 
-# laptop-only: TLP, zram (no swap on desktop), iwd (no wifi on desktop), GRUB (will be using limine) and unbound
+# laptop only: tlp, zram, iwd, GRUB and unbound
 .config/system-configs/tlp.conf
 .config/system-configs/zramen.conf
 .config/system-configs/99-vm.conf
@@ -68,6 +67,17 @@ INSTALL.md
 .config/system-configs/unbound.conf
 
 {{- end }}
+
+# desktop pc
+{{ if eq .chezmoi.hostname "void-desktop" }}
+.config/MangoHud/MangoHud.conf
+.config/spicetify/config-xpui.ini
+.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml
+.local/bin/motrix
+.local/bin/obsidian
+.local/bin/update-obsidian
+.local/share/applications/motrix.desktop
+{{ end }}
 
 # Windows: only take the cross-platform configs
 {{- if eq .chezmoi.os "windows" }}

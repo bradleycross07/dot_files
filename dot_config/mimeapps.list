@@ -47,6 +47,8 @@ application/pdf=firefox.desktop
 x-scheme-handler/spotify=spotify.desktop
 x-scheme-handler/discord=discord.desktop
 application/octet-stream=nvim-foot.desktop
+x-scheme-handler/grimoire=grimoire.desktop
+x-scheme-handler/statlocker-desktop=statlocker-companion-handler.desktop
 
 [Added Associations]
 application/schema+json=nvim-foot.desktop;

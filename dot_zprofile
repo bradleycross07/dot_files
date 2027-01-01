@@ -41,3 +41,7 @@ export QT_FONT_DPI=144
 # --- default apps ---
 export BROWSER=firefox
 export EDITOR=nvim
+
+# --- shader cache ---
+export __GL_SHADER_DISK_CACHE_SIZE=10737418240
+export __GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1

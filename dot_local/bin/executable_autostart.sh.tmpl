@@ -1,7 +1,6 @@
 #!/bin/sh
 
-# let D-Bus activated services (portals etc.) inherit the full session
-# environment: Wayland/X display, cursor theme and size, Qt/GTK settings
+# let d-bus activated services inherit the full session environment
 dbus-update-activation-environment --all
 {{- if eq .chezmoi.hostname "void" }}
 
@@ -23,22 +22,24 @@ gnome-keyring-daemon --start --components=secrets &
 # audio (pipewire starts wireplumber and pipewire-pulse via ~/.config/pipewire/pipewire.conf.d)
 pipewire &
 
-# audio processing, once PipeWire is up (give up after ~30s)
+# once pipewire is up: stop idling while audio plays,
+# plus mic processing on the laptop
 ( n=0
   until wpctl status >/dev/null 2>&1; do
     n=$((n + 1)); [ "$n" -ge 150 ] && exit 1
     sleep 0.2
   done
+  wayland-pipewire-idle-inhibit >/dev/null 2>&1 &
 {{- if eq .chezmoi.hostname "void" }}
-    sway-audio-idle-inhibit >/dev/null 2>&1 &
+  easyeffects --gapplication-service
 {{- end }}
-    easyeffects --gapplication-service ) &
+) &
 {{- if eq .chezmoi.hostname "void" }}
 
 # monitors
-kanshi &
+# kanshi &
 
-# XSettings for X11/XWayland apps - commented out for now to not run XWayland 24/7
+# xsettings for X11/XWayland applications
 # xsettingsd &
 
 # night light
