@@ -1,2 +1,3 @@
 #!/bin/sh
+export QT_SCALE_FACTOR=1.5
 exec "$HOME/.local/opt/ProtonUp-Qt/AppRun" "$@"

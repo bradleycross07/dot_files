@@ -99,3 +99,8 @@ INSTALL.md
 {{- if ne .chezmoi.os "windows" }}
 Documents
 {{- end }}
+
+# laptop keeps its fonts in subfolders
+{{- if eq .chezmoi.hostname "void" }}
+.local/share/fonts
+{{- end }}

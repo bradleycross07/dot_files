@@ -1,6 +1,6 @@
 {
   "steam_library_path": "/home/bradley/.local/share/Steam",
-  "proton_version": "Proton - Experimental",
+  "proton_version": "proton-wineland-11.0-20261127-x86_64_v3",
   "chat_presence": "offline",
   "steam_runtime_runner": "",
   "steam_prefix_mode": "Shared",
@@ -9,6 +9,27 @@
   "windows_steam_discovery_enabled": true,
   "preferred_launch_options": {},
   "game_configs": {
+    "339800": {
+      "forced_proton_version": null,
+      "platform_preference": null,
+      "runner": "auto",
+      "pinned": false
+    },
+    "1030300": {
+      "forced_proton_version": null,
+      "platform_preference": null,
+      "runner": "auto",
+      "pinned_manifests": {
+        "1030303": 7921642076658611197
+      },
+      "pinned": true
+    },
+    "930210": {
+      "forced_proton_version": "Proton 11.0",
+      "platform_preference": null,
+      "runner": "auto",
+      "pinned": false
+    },
     "367520": {
       "forced_proton_version": null,
       "platform_preference": null,
@@ -18,27 +39,9 @@
       },
       "pinned": true
     },
-    "1030300": {
-      "forced_proton_version": null,
-      "platform_preference": null,
-      "runner": "auto",
-      "pinned": false
-    },
     "504230": {
       "forced_proton_version": null,
       "platform_preference": "linux",
-      "runner": "auto",
-      "pinned": false
-    },
-    "339800": {
-      "forced_proton_version": null,
-      "platform_preference": null,
-      "runner": "auto",
-      "pinned": false
-    },
-    "930210": {
-      "forced_proton_version": "Proton 11.0",
-      "platform_preference": null,
       "runner": "auto",
       "pinned": false
     }
@@ -51,6 +54,12 @@
   "country": null,
   "proxy": {},
   "steam_runtime_policy": "Auto",
+  "install_resume": "manual",
+  "shader_precache": "auto",
+  "hide_uninstalled_launch_options": true,
+  "anticheat_auto_install": true,
   "experimental": false,
-  "encrypt_session": true
+  "encrypt_session": true,
+  "persona_wait_secs": 30,
+  "download_limit_kbit": 0
 }
